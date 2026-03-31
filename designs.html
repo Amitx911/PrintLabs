@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Design - PrintLabs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="templates/templates.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <header class="app-header">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <i class="fa-solid fa-box-open"></i>
+                <h2>PrintLabs</h2>
+            </div>
+            <div class="steps-indicator">
+                <span class="step-dot completed"></span>
+                <span class="step-dot completed"></span>
+                <span class="step-dot active"></span>
+                <span class="step-dot"></span>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <section class="page-section">
+                <div class="text-center mb-2">
+                    <h1 class="heading">Select Your Design</h1>
+                    <p class="subtitle" id="generation-status">Generating automatic layouts based on your brand...</p>
+                </div>
+                
+                <div id="full-template-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; padding: 1rem;">
+                    <!-- Template canvases will be injected here automatically by app.js -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

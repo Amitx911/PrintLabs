@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Input - PrintLabs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="templates/templates.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <header class="app-header">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <i class="fa-solid fa-box-open"></i>
+                <h2>PrintLabs</h2>
+            </div>
+            <div class="steps-indicator">
+                <span class="step-dot completed"></span>
+                <span class="step-dot active"></span>
+                <span class="step-dot"></span>
+                <span class="step-dot"></span>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <section class="page-section">
+                <div class="form-container" style="max-width: 800px; margin: 0 auto; background: var(--surface); padding: 3.5rem; border-radius: 16px; box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+                    <div class="text-center mb-2" style="margin-bottom: 2.5rem;">
+                        <h1 class="heading" style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--text-base);">Branding Details</h1>
+                        <p class="subtitle" style="font-size: 1.1rem; color: var(--text-muted);">Enter your brand's unique identity</p>
+                    </div>
+                    <div class="control-group" style="margin-bottom: 1.5rem;">
+                        <label style="display:block; margin-bottom: 0.5rem; font-weight: 600;">Brand Name</label>
+                        <input type="text" id="form-brand-name" placeholder="e.g. Acme Co." maxlength="16" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; outline: none;">
+                    </div>
+                    
+                    <div class="control-group" style="margin-bottom: 1.5rem;">
+                        <label style="display:block; margin-bottom: 0.5rem; font-weight: 600;">Tagline</label>
+                        <input type="text" id="form-tagline" placeholder="e.g. Premium Quality" maxlength="25" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; outline: none;">
+                    </div>
+
+                    <div class="control-group" style="margin-bottom: 1.5rem;">
+                        <label style="display:block; margin-bottom: 0.5rem; font-weight: 600;">Upload Logo</label>
+                        <input type="file" id="form-logo-upload" accept="image/*" style="display: none;">
+                        <label for="form-logo-upload" class="btn btn-outline" style="width: 100%; display: block; text-align: center; cursor: pointer;">
+                            <i class="fa-solid fa-upload"></i> Choose Image
+                        </label>
+                        <img id="form-logo-preview" style="max-width: 150px; margin-top: 1rem; display: none;">
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="app.submitBrandingForm()">Generate Designs</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

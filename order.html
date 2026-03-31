@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Your Order - PrintLabs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <i class="fa-solid fa-box-open"></i>
+                <span>PrintLabs</span>
+            </div>
+            <nav class="steps-nav">
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-content">
+            <section class="page-section">
+                <div class="order-page-layout">
+                    <!-- Left: Design Preview -->
+                    <div class="order-preview-card">
+                        <div class="order-preview-badge">
+                            <i class="fa-solid fa-check-circle"></i> Your Design
+                        </div>
+                        <img id="order-design-preview" src="" alt="Your Design Preview">
+                    </div>
+
+                    <!-- Right: Order Form -->
+                    <div class="order-form-card">
+                        <h2 class="order-form-title">
+                            <i class="fa-solid fa-shopping-bag"></i> Place Your Order
+                        </h2>
+                        <p class="order-form-subtitle">Select quantity and confirm your order details.</p>
+
+                        <!-- Container Type -->
+                        <div class="order-info-row">
+                            <span class="order-info-label">Container</span>
+                            <span class="order-info-value" id="order-container-type">—</span>
+                        </div>
+
+                        <hr class="order-divider">
+
+                        <!-- Quantity Selection -->
+                        <label class="order-section-label">Select Quantity</label>
+                        <div class="order-qty-grid" id="order-qty-grid">
+                            <button class="order-qty-card" data-qty="100" data-price="15" onclick="selectQuantity(this)">
+                                <span class="qty-number">100</span>
+                                <span class="qty-label">units</span>
+                                <span class="qty-price">₹15 / unit</span>
+                            </button>
+                            <button class="order-qty-card" data-qty="250" data-price="12" onclick="selectQuantity(this)">
+                                <span class="qty-number">250</span>
+                                <span class="qty-label">units</span>
+                                <span class="qty-price">₹12 / unit</span>
+                            </button>
+                            <button class="order-qty-card selected" data-qty="500" data-price="10" onclick="selectQuantity(this)">
+                                <span class="qty-number">500</span>
+                                <span class="qty-label">units</span>
+                                <span class="qty-price">₹10 / unit</span>
+                                <span class="qty-badge">Popular</span>
+                            </button>
+                            <button class="order-qty-card" data-qty="1000" data-price="8" onclick="selectQuantity(this)">
+                                <span class="qty-number">1000</span>
+                                <span class="qty-label">units</span>
+                                <span class="qty-price">₹8 / unit</span>
+                                <span class="qty-badge best-value">Best Value</span>
+                            </button>
+                        </div>
+
+                        <hr class="order-divider">
+
+                        <!-- Pricing Summary -->
+                        <div class="order-pricing">
+                            <div class="order-price-row">
+                                <span>Quantity</span>
+                                <span id="order-summary-qty">500 units</span>
+                            </div>
+                            <div class="order-price-row">
+                                <span>Price per unit</span>
+                                <span id="order-summary-ppu">₹10</span>
+                            </div>
+                            <div class="order-price-row order-total-row">
+                                <span>Total</span>
+                                <span id="order-summary-total">₹5,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Confirm -->
+                        <button class="btn btn-primary btn-full order-confirm-btn" id="order-confirm-btn" onclick="confirmOrder()">
+                            <i class="fa-solid fa-bag-shopping"></i> Confirm Order
+                        </button>
+                        <button class="btn btn-text btn-full mt-2" onclick="window.location.href='preview.html'">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Preview
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Receipt overlay (hidden by default) -->
+                <div class="order-success-overlay" id="order-success-overlay" style="display:none;">
+                    <div class="receipt-card">
+                        <!-- Receipt Header -->
+                        <div class="receipt-header">
+                            <div class="receipt-check-icon">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h2>Order Confirmed!</h2>
+                            <p class="receipt-subtitle">Thank you for your order. Here's your receipt.</p>
+                        </div>
+
+                        <!-- Receipt Body -->
+                        <div class="receipt-body">
+                            <!-- Order Info -->
+                            <div class="receipt-section">
+                                <div class="receipt-row">
+                                    <span class="receipt-label"><i class="fa-solid fa-hashtag"></i> Order ID</span>
+                                    <span class="receipt-value receipt-order-id" id="receipt-order-id">—</span>
+                                </div>
+                                <div class="receipt-row">
+                                    <span class="receipt-label"><i class="fa-solid fa-calendar"></i> Date</span>
+                                    <span class="receipt-value" id="receipt-date">—</span>
+                                </div>
+                                <div class="receipt-row">
+                                    <span class="receipt-label"><i class="fa-solid fa-envelope"></i> Email</span>
+                                    <span class="receipt-value" id="receipt-email">—</span>
+                                </div>
+                            </div>
+
+                            <hr class="receipt-divider">
+
+                            <!-- Item Details -->
+                            <div class="receipt-section">
+                                <h4 class="receipt-section-title">Order Details</h4>
+                                <div class="receipt-row">
+                                    <span class="receipt-label"><i class="fa-solid fa-box"></i> Container</span>
+                                    <span class="receipt-value" id="receipt-container">—</span>
+                                </div>
+                                <div class="receipt-row">
+                                    <span class="receipt-label"><i class="fa-solid fa-layer-group"></i> Quantity</span>
+                                    <span class="receipt-value" id="receipt-qty">—</span>
+                                </div>
+                                <div class="receipt-row">
+                                    <span class="receipt-label"><i class="fa-solid fa-tag"></i> Price / Unit</span>
+                                    <span class="receipt-value" id="receipt-ppu">—</span>
+                                </div>
+                            </div>
+
+                            <hr class="receipt-divider">
+
+                            <!-- Shipping Address -->
+                            <div class="receipt-section">
+                                <h4 class="receipt-section-title">Shipping Address</h4>
+                                <div class="receipt-address" id="receipt-address">—</div>
+                            </div>
+
+                            <hr class="receipt-divider">
+
+                            <!-- Total -->
+                            <div class="receipt-total-section">
+                                <span class="receipt-total-label">Total Amount</span>
+                                <span class="receipt-total-value" id="receipt-total">—</span>
+                            </div>
+
+                            <div class="receipt-status-badge">
+                                <i class="fa-solid fa-check"></i> Payment Confirmed
+                            </div>
+                        </div>
+
+                        <!-- Receipt Actions -->
+                        <div class="receipt-actions">
+                            <button class="btn btn-outline receipt-print-btn" onclick="printReceipt()">
+                                <i class="fa-solid fa-print"></i> Print Receipt
+                            </button>
+                            <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                                <i class="fa-solid fa-house"></i> Back to Home
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Modal (hidden by default) -->
+                <div class="address-modal-overlay" id="address-modal-overlay" style="display:none;">
+                    <div class="address-modal" onclick="event.stopPropagation()">
+                        <button class="auth-modal-close" onclick="closeAddressModal()">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+
+                        <div class="address-modal-header">
+                            <div class="address-modal-icon">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <h2>Shipping Details</h2>
+                            <p>Where should we deliver your order?</p>
+                        </div>
+
+                        <form class="address-form" id="address-form" onsubmit="placeOrderWithAddress(event)">
+                            <div class="address-error" id="address-error" style="display:none;"></div>
+
+                            <div class="address-field">
+                                <label for="addr-fullname"><i class="fa-solid fa-user"></i> Full Name</label>
+                                <input type="text" id="addr-fullname" placeholder="John Doe" required maxlength="30" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')">
+                            </div>
+
+                            <div class="address-field">
+                                <label for="addr-phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <input type="text" value="+91" disabled style="flex: 0 0 70px; width: 70px; padding: 0; text-align: center; background: #f8fafc; color: #64748b; font-weight: 600; cursor: not-allowed; border: 1px solid #e2e8f0; border-radius: 8px;">
+                                    <input type="tel" id="addr-phone" placeholder="9876543210" required pattern="[0-9]{10}" maxlength="10" title="Exactly 10 digits allowed" oninput="this.value = this.value.replace(/[^0-9]/g, '')" style="flex: 1;">
+                                </div>
+                            </div>
+
+                            <div class="address-field address-field-full">
+                                <label for="addr-address"><i class="fa-solid fa-location-dot"></i> Address</label>
+                                <textarea id="addr-address" rows="2" placeholder="House/Flat No., Street, Landmark" required></textarea>
+                            </div>
+
+                            <div class="address-row">
+                                <div class="address-field">
+                                    <label for="addr-city"><i class="fa-solid fa-city"></i> City</label>
+                                    <input type="text" id="addr-city" placeholder="Mumbai" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')">
+                                </div>
+                                <div class="address-field">
+                                    <label for="addr-state"><i class="fa-solid fa-map"></i> State</label>
+                                    <input type="text" id="addr-state" placeholder="Maharashtra" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')">
+                                </div>
+                                <div class="address-field">
+                                    <label for="addr-pincode"><i class="fa-solid fa-hashtag"></i> Pincode</label>
+                                    <input type="text" id="addr-pincode" placeholder="400001" required pattern="[0-9]{6}" maxlength="6">
+                                </div>
+                            </div>
+
+                            <div class="address-order-summary">
+                                <span id="address-summary-text">500 units · ₹5,000</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full address-submit-btn" id="address-submit-btn">
+                                <i class="fa-solid fa-bag-shopping"></i> Pay & Place Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 PrintLabs Design Studio. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // --- Order Page Logic ---
+        let selectedQty = 500;
+        let selectedPrice = 10;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load design from localStorage
+            const designData = localStorage.getItem('PrintLabs_pending_order_design');
+            const previewImg = document.getElementById('order-design-preview');
+            if (designData && previewImg) {
+                previewImg.src = designData;
+            } else if (previewImg) {
+                previewImg.alt = 'No design found. Please go back and select a design.';
+            }
+
+            // Load container type
+            const container = sessionStorage.getItem('PrintLabs_selected_container');
+            if (container) {
+                try {
+                    const c = JSON.parse(container);
+                    document.getElementById('order-container-type').textContent = c.name || '—';
+                } catch(e) {}
+            }
+
+            updatePricing();
+        });
+
+        function selectQuantity(el) {
+            document.querySelectorAll('.order-qty-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedQty = parseInt(el.dataset.qty);
+            selectedPrice = parseInt(el.dataset.price);
+            updatePricing();
+        }
+
+        function updatePricing() {
+            const total = selectedQty * selectedPrice;
+            document.getElementById('order-summary-qty').textContent = selectedQty.toLocaleString() + ' units';
+            document.getElementById('order-summary-ppu').textContent = '₹' + selectedPrice;
+            document.getElementById('order-summary-total').textContent = '₹' + total.toLocaleString();
+        }
+
+        // Step 1: "Confirm Order" opens the address modal
+        function confirmOrder() {
+            const total = selectedQty * selectedPrice;
+            document.getElementById('address-summary-text').textContent =
+                `${selectedQty.toLocaleString()} units · ₹${total.toLocaleString()}`;
+
+            const overlay = document.getElementById('address-modal-overlay');
+            overlay.style.display = 'flex';
+            requestAnimationFrame(() => overlay.classList.add('visible'));
+
+            // Focus first field
+            setTimeout(() => {
+                const nameInput = document.getElementById('addr-fullname');
+                if (nameInput) nameInput.focus();
+            }, 300);
+        }
+
+        function closeAddressModal() {
+            const overlay = document.getElementById('address-modal-overlay');
+            overlay.classList.remove('visible');
+            setTimeout(() => { overlay.style.display = 'none'; }, 300);
+        }
+
+        // Close on overlay click
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'address-modal-overlay') closeAddressModal();
+        });
+
+        // Step 2: Submit address + place order
+        async function placeOrderWithAddress(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('addr-fullname').value.trim();
+            const phone = '+91' + document.getElementById('addr-phone').value.trim();
+            const addressLine = document.getElementById('addr-address').value.trim();
+            const city = document.getElementById('addr-city').value.trim();
+            const state = document.getElementById('addr-state').value.trim();
+            const pincode = document.getElementById('addr-pincode').value.trim();
+            const errEl = document.getElementById('address-error');
+            const btn = document.getElementById('address-submit-btn');
+
+            // Validate
+            if (!fullName || !phone || !addressLine || !city || !state || !pincode) {
+                errEl.textContent = 'Please fill in all fields.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Placing Order...';
+            errEl.style.display = 'none';
+
+            try {
+                const container = sessionStorage.getItem('PrintLabs_selected_container');
+                let containerType = 'Unknown';
+                if (container) {
+                    try { containerType = JSON.parse(container).name; } catch(e) {}
+                }
+
+                // 1. Create order on server
+                const createRes = await fetch('/api/payment/create-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        quantity: selectedQty,
+                        containerType: containerType,
+                        pricePerUnit: selectedPrice,
+                        totalPrice: selectedQty * selectedPrice,
+                        fullName,
+                        phone,
+                        addressLine,
+                        city,
+                        state,
+                        pincode
+                    })
+                });
+
+                const createData = await createRes.json();
+                if (!createRes.ok) throw new Error(createData.error || 'Failed to initiate payment');
+
+                closeAddressModal();
+
+                // 2. Configure Razorpay Popup
+                const options = {
+                    key: createData.keyId,
+                    amount: createData.amount,
+                    currency: 'INR',
+                    name: 'PrintLabs',
+                    description: 'Order Payment',
+                    order_id: createData.razorpayOrderId,
+                    handler: async function (response) {
+                        try {
+                            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+                            
+                            // 3. Verify Payment
+                            const verifyRes = await fetch('/api/payment/verify', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    razorpay_order_id: response.razorpay_order_id,
+                                    razorpay_payment_id: response.razorpay_payment_id,
+                                    razorpay_signature: response.razorpay_signature,
+                                    customOrderId: createData.customOrderId
+                                })
+                            });
+
+                            const verifyData = await verifyRes.json();
+                            if (!verifyRes.ok) throw new Error(verifyData.error || 'Payment verification failed');
+
+                            // 4. Show Receipt
+                            const order = verifyData.order;
+                            const total = order.totalPrice;
+                            
+                            document.getElementById('receipt-order-id').textContent = order.id;
+                            document.getElementById('receipt-date').textContent = new Date().toLocaleDateString('en-IN', {
+                                day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                            });
+                            document.getElementById('receipt-email').innerHTML = `${order.userEmail}<br><span style="font-size:0.8em;color:#64748b;">Pay ID: ${order.paymentId}</span>`;
+                            document.getElementById('receipt-container').textContent = order.containerType;
+                            document.getElementById('receipt-qty').textContent = order.quantity.toLocaleString() + ' units';
+                            document.getElementById('receipt-ppu').textContent = '₹' + order.pricePerUnit;
+                            document.getElementById('receipt-total').textContent = '₹' + total.toLocaleString();
+                            document.getElementById('receipt-address').innerHTML =
+                                `<strong>${order.fullName}</strong><br>${order.addressLine}<br>${order.city}, ${order.state} — ${order.pincode}<br><i class="fa-solid fa-phone"></i> ${order.phone}`;
+
+                            document.getElementById('order-success-overlay').style.display = 'flex';
+                            localStorage.removeItem('PrintLabs_pending_order_design');
+
+                        } catch (err) {
+                            alert('Payment verification failed: ' + err.message);
+                            btn.disabled = false;
+                            btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Pay & Place Order';
+                        }
+                    },
+                    prefill: {
+                        name: fullName,
+                        contact: phone
+                    },
+                    theme: {
+                        color: '#4f46e5'
+                    },
+                    modal: {
+                        ondismiss: function() {
+                            btn.disabled = false;
+                            btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Pay & Place Order';
+                        }
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.on('payment.failed', function (response){
+                    alert('Payment failed: ' + response.error.description);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Pay & Place Order';
+                });
+                rzp.open();
+
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Pay & Place Order';
+            }
+        }
+
+        function printReceipt() {
+            const receiptEl = document.querySelector('.receipt-card');
+            const printWin = window.open('', '_blank', 'width=500,height=700');
+            printWin.document.write(`
+                <html>
+                <head>
+                    <title>Order Receipt - PrintLabs</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body { font-family: 'Inter', sans-serif; padding: 2rem; color: #0f172a; }
+                        .receipt-header { text-align: center; margin-bottom: 1.5rem; }
+                        .receipt-header h2 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; }
+                        .receipt-subtitle { color: #64748b; font-size: 0.85rem; margin-top: 0.25rem; }
+                        .receipt-check-icon { font-size: 2.5rem; color: #10b981; margin-bottom: 0.5rem; }
+                        .receipt-body { margin-bottom: 1.5rem; }
+                        .receipt-section { margin-bottom: 0.5rem; }
+                        .receipt-section-title { font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.6rem; }
+                        .receipt-row { display: flex; justify-content: space-between; padding: 0.35rem 0; font-size: 0.9rem; }
+                        .receipt-label { color: #64748b; }
+                        .receipt-label i { margin-right: 0.3rem; width: 16px; text-align: center; }
+                        .receipt-value { font-weight: 600; }
+                        .receipt-order-id { color: #4f46e5; }
+                        .receipt-divider { border: none; border-top: 1px dashed #e2e8f0; margin: 0.75rem 0; }
+                        .receipt-address { font-size: 0.88rem; line-height: 1.6; color: #334155; }
+                        .receipt-total-section { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; }
+                        .receipt-total-label { font-size: 1rem; font-weight: 600; }
+                        .receipt-total-value { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: #4f46e5; }
+                        .receipt-status-badge { background: #ecfdf5; color: #059669; text-align: center; padding: 0.5rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; }
+                        .brand-footer { text-align: center; margin-top: 1.5rem; color: #94a3b8; font-size: 0.75rem; }
+                        @media print { body { padding: 1rem; } }
+                    </style>
+                </head>
+                <body>
+                    ${receiptEl.querySelector('.receipt-header').outerHTML}
+                    ${receiptEl.querySelector('.receipt-body').outerHTML}
+                    <div class="brand-footer">
+                        <p>PrintLabs Design Studio &bull; PrintLabs.com</p>
+                        <p>Thank you for your business!</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWin.document.close();
+            setTimeout(() => printWin.print(), 400);
+        }
+    </script>
+</body>
+</html>
+

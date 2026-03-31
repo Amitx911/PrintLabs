@@ -1,0 +1,15 @@
+flowchart TD
+    subgraph Client-Side
+    A[Web Browser / Frontend UI]
+    end
+    
+    subgraph Server-Side
+    B[Node.js Backend / Express Server]
+    end
+    
+    subgraph Data-Layer
+    C[(MySQL Database)]
+    end
+
+    A <-->|HTTP Requests / JSON Responses| B
+    B <-->|SQL Queries / Data Results| C

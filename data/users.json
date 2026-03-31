@@ -1,0 +1,17 @@
+{
+  "test@PrintLabs.com": {
+    "email": "test@PrintLabs.com",
+    "password": "$2b$10$7tTVH1W73qZMeOKUiTj0Bee8Woz4QO/ZxMTLw0EBDh4LmHRqTBLk2",
+    "createdAt": "2026-03-24T18:10:25.127Z"
+  },
+  "verify@test.com": {
+    "email": "verify@test.com",
+    "password": "$2b$10$y3vcFqvOSGf/jM824.jmH.gJH1D58N545wK8vORwJ912Uk2uscISq",
+    "createdAt": "2026-03-24T18:14:07.824Z"
+  },
+  "fresh@test.com": {
+    "email": "fresh@test.com",
+    "password": "$2b$10$tLUnbHvEUw1sZO29zKFY0O42LwFotFDTtszZYsg/hKJ7DqZIDWQnq",
+    "createdAt": "2026-03-24T18:15:32.083Z"
+  }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - PrintLabs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <i class="fa-solid fa-box-open"></i>
+                <span>PrintLabs</span>
+            </div>
+            <nav class="steps-nav">
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-content">
+            <section class="page-section">
+                <div class="section-header">
+                    <h2>My Orders</h2>
+                    <p>View your order history and status</p>
+                </div>
+
+                <div class="orders-layout" id="orders-layout" style="display: none;">
+                    <div class="orders-list" id="orders-list">
+                        <!-- Orders will be injected here -->
+                    </div>
+                </div>
+
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <i class="fa-solid fa-box-open"></i>
+                    <h3>No orders yet</h3>
+                    <p>You haven't placed any orders yet. Start designing today!</p>
+                    <button class="btn btn-primary mt-2" onclick="window.location.href='choose.html'">Create a Design</button>
+                </div>
+
+                <div class="loading-state" id="loading-state">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Loading orders...
+                </div>
+
+                <div class="error-state" id="error-state" style="display: none;">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <p id="error-text">Please log in to view your orders.</p>
+                    <button class="btn btn-primary mt-2" onclick="auth.showLoginModal()">Log In</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 PrintLabs Design Studio. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            setTimeout(async () => {
+                if (!auth.isLoggedIn()) {
+                    document.getElementById('loading-state').style.display = 'none';
+                    document.getElementById('error-state').style.display = 'flex';
+                    return;
+                }
+
+                try {
+                    const res = await fetch('/api/user/orders');
+                    const data = await res.json();
+                    
+                    document.getElementById('loading-state').style.display = 'none';
+
+                    if (data.success && data.orders.length > 0) {
+                        const list = document.getElementById('orders-list');
+                        list.innerHTML = '';
+                        
+                        data.orders.forEach(order => {
+                            const date = new Date(order.created_at).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+                            let statusBadge = '';
+                            
+                            if (order.payment_status === 'paid') {
+                                statusBadge = `<span class="status-badge paid"><i class="fa-solid fa-check"></i> Paid</span>`;
+                            } else if (order.payment_status === 'failed') {
+                                statusBadge = `<span class="status-badge failed"><i class="fa-solid fa-xmark"></i> Failed</span>`;
+                            } else {
+                                statusBadge = `<span class="status-badge pending"><i class="fa-solid fa-clock"></i> Pending Payment</span>`;
+                            }
+
+                            const card = document.createElement('div');
+                            card.className = 'order-card';
+                            card.innerHTML = `
+                                <div class="order-card-header">
+                                    <div class="order-id">
+                                        <i class="fa-solid fa-hashtag"></i> 
+                                        ${order.order_id}
+                                    </div>
+                                    <div class="order-date">${date}</div>
+                                </div>
+                                <div class="order-card-body">
+                                    <div class="order-details">
+                                        <h4>${order.container_type}</h4>
+                                        <p class="order-meta">${order.quantity.toLocaleString()} units</p>
+                                    </div>
+                                    <div class="order-amount">
+                                        <div class="total">₹${order.total_price.toLocaleString()}</div>
+                                        ${statusBadge}
+                                    </div>
+                                </div>
+                            `;
+                            list.appendChild(card);
+                        });
+                        
+                        document.getElementById('orders-layout').style.display = 'block';
+                    } else {
+                        document.getElementById('empty-state').style.display = 'flex';
+                    }
+
+                } catch (err) {
+                    console.error('Error loading orders:', err);
+                    document.getElementById('loading-state').style.display = 'none';
+                    document.getElementById('error-text').textContent = 'Failed to load order history.';
+                    document.getElementById('error-state').style.display = 'flex';
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

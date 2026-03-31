@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintLabs Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            /* Inherited from style.css */
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 1rem;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: var(--radius);
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(79, 70, 229, 0.08);
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg);
+        }
+
+        .topbar {
+            height: 70px;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--bg);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .user-profile i {
+            color: var(--primary);
+        }
+
+        /* Dashboard specific */
+        .dashboard-container {
+            padding: 2rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--surface);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-card.alert .stat-icon {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-info h3 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-info p {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Table Section */
+        .section-header {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .table-card {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--bg);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg);
+        }
+
+        .row-alert {
+            background-color: rgba(239, 68, 68, 0.05) !important;
+        }
+
+        .row-alert td:first-child {
+            border-left: 3px solid var(--danger);
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-ok {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .badge-low {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100px;
+            height: 6px;
+            background: var(--border);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 0.4rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 99px;
+            background: var(--primary);
+        }
+
+        .progress-bar.low {
+            background: var(--danger);
+        }
+
+        /* Hide elements initially */
+        #loader {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        #dashboard-content {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2 onclick="window.location.href='index.html'" style="cursor:pointer;"><i class="fa-solid fa-box-open"></i> PrintLabs</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" onclick="logoutAdmin(event)"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-title">Admin Dashboard</div>
+            <div class="user-profile">
+                <i class="fa-solid fa-user-shield"></i>
+                <span style="font-size: 0.9rem; font-weight: 500;">Administrator</span>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            
+            <div id="loader">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+            </div>
+
+            <div id="dashboard-content">
+                <!-- Top Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Orders (MTD)</h3>
+                            <p id="stat-orders">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Revenue</h3>
+                            <p id="stat-revenue">₹0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <div class="stat-info">
+                            <h3>Products Sold</h3>
+                            <p id="stat-sold">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card alert" id="card-alerts">
+                        <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="stat-info">
+                            <h3>Low Stock Alerts</h3>
+                            <p id="stat-alerts">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Inventory & Sales Table -->
+                <div class="section-header">
+                    <h2>Inventory & Sales Breakdown</h2>
+                </div>
+                
+                <div class="table-card">
+                    <table id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Total Stock Initial</th>
+                                <th>Ordered (MTD)</th>
+                                <th>Remaining Stock</th>
+                                <th>Revenue Generated</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        // Check session and load stats
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Verify admin status
+                const resMe = await fetch('/api/auth/me');
+                const dataMe = await resMe.json();
+                
+                if (!dataMe.loggedIn || dataMe.user.role !== 'admin') {
+                    window.location.href = 'index.html'; // Redirect non-admins
+                    return;
+                }
+
+                // Fetch stats
+                const resStats = await fetch('/api/admin/stats');
+                if (!resStats.ok) {
+                    if (resStats.status === 401 || resStats.status === 403) window.location.href = 'index.html';
+                    throw new Error('Failed to fetch stats');
+                }
+                
+                const stats = await resStats.json();
+                
+                if (stats.success) {
+                    renderDashboard(stats);
+                }
+
+            } catch (err) {
+                console.error('Error initializing dashboard:', err);
+                alert('Could not load dashboard data. Ensure backend is running.');
+            }
+        });
+
+        function renderDashboard(data) {
+            // Hide loader, show content
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('dashboard-content').style.display = 'block';
+
+            // Populate cards
+            document.getElementById('stat-orders').textContent = data.totalOrders;
+            document.getElementById('stat-revenue').textContent = `₹${data.totalRevenue.toLocaleString()}`;
+            document.getElementById('stat-sold').textContent = data.totalProductsSold.toLocaleString();
+            
+            const alertEl = document.getElementById('stat-alerts');
+            alertEl.textContent = data.lowStockCount;
+            if (data.lowStockCount > 0) {
+                alertEl.style.color = 'var(--danger)';
+            }
+
+            // Populate table
+            const tbody = document.getElementById('inventory-tbody');
+            tbody.innerHTML = '';
+
+            data.products.forEach(prod => {
+                const tr = document.createElement('tr');
+                if (prod.status === 'LOW') {
+                    tr.className = 'row-alert';
+                }
+
+                // Calculate percentage for progress bar
+                let pct = (prod.remaining / prod.total_stock) * 100;
+                if (pct < 0) pct = 0;
+                if (pct > 100) pct = 100;
+
+                const statusBadge = prod.status === 'LOW' 
+                    ? '<span class="badge badge-low">LOW STOCK</span>' 
+                    : '<span class="badge badge-ok">OK</span>';
+
+                const progressClass = prod.status === 'LOW' ? 'progress-bar low' : 'progress-bar';
+
+                tr.innerHTML = `
+                    <td style="font-weight: 500">${prod.name}</td>
+                    <td>${prod.total_stock.toLocaleString()}</td>
+                    <td>${prod.ordered.toLocaleString()}</td>
+                    <td>
+                        <div>${prod.remaining.toLocaleString()}</div>
+                        <div class="progress-container">
+                            <div class="${progressClass}" style="width: ${pct}%"></div>
+                        </div>
+                    </td>
+                    <td style="font-weight: 600">₹${prod.revenue.toLocaleString()}</td>
+                    <td>${statusBadge}</td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function logoutAdmin(e) {
+            e.preventDefault();
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+            } catch (e) {}
+            sessionStorage.setItem('authToast', 'Successfully logged out');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
